@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 p-0 overflow-hidden bg-gradient-to-tr from-[#0a0a23] to-[#12123e] min-h-screen text-white;
+    font-family: "Inter", sans-serif;
+    letter-spacing: 0.05em; /* Track wide */
+  }
+
+  /* Custom grain overlay */
+  .grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  /* Bubble Wobble Effect */
+  @keyframes wobble {
+    0%, 100% {
+      border-radius: 50%;
+    }
+    25% {
+      border-radius: 52% 48% 51% 49% / 51% 52% 48% 49%;
+    }
+    50% {
+      border-radius: 49% 51% 48% 52% / 48% 49% 51% 51%;
+    }
+    75% {
+      border-radius: 51% 49% 52% 48% / 52% 48% 49% 52%;
+    }
+  }
+
+  .animate-wobble {
+    animation: wobble 6s ease-in-out infinite;
+  }
+}
